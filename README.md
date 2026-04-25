@@ -81,6 +81,14 @@ Add another object inside `projectCategories`:
 
 This project is already configured for static export.
 
+### What you were missing
+
+GitHub Pages needs a GitHub Actions workflow to build the site and publish the `out/` folder.
+
+This repo now includes:
+
+`.github/workflows/deploy-pages.yml`
+
 ### Build for GitHub Pages
 
 If your repo name is `resv3`, run:
@@ -106,9 +114,9 @@ npm run build
 ### Deploy steps
 
 1. Push this project to GitHub
-2. Run the GitHub Pages build
-3. Upload the `out` folder contents to your GitHub Pages branch, or use a GitHub Action to publish `out`
-4. In GitHub repo settings, enable GitHub Pages
+2. Commit and push the workflow file: `.github/workflows/deploy-pages.yml`
+3. In GitHub repo settings, enable GitHub Pages and set Source = GitHub Actions
+4. Push to `main` and wait for the Actions run to finish
 
 ### Recommended GitHub Pages setup
 
