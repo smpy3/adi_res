@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aditya Modi Portfolio
 
-## Getting Started
+This project is a premium portfolio website built with Next.js, Tailwind, GSAP ScrollTrigger, and Framer Motion.
 
-First, run the development server:
+## What this site includes
+
+- Strong hero section for first impression
+- Recruiter-friendly projects section
+- Animated storytelling sections
+- Data-driven project categories
+- Easy future expansion
+- Static export support for GitHub Pages
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to edit content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Update this file:
 
-## Learn More
+`src/data/portfolio.ts`
 
-To learn more about Next.js, take a look at the following resources:
+That file contains:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- profile info
+- stats
+- specialties
+- project categories
+- timeline
+- education
+- skills
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How to add a new project
 
-## Deploy on Vercel
+Inside `src/data/portfolio.ts`, find `projectCategories`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Add a new project object inside any category:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```ts
+{
+  title: "New Project",
+  period: "2026",
+  summary: "Short explanation of what it does.",
+  href: "https://your-project-link.com",
+  tags: ["AI", "Python", "LLM"],
+  impact: "Why this project matters to a client."
+}
+```
+
+## How to add a new category
+
+Add another object inside `projectCategories`:
+
+```ts
+{
+  name: "New Category",
+  eyebrow: "Category Label",
+  description: "Short category description.",
+  projects: []
+}
+```
+
+## Main code structure
+
+- `src/app/page.tsx` - page assembly
+- `src/components/hero-section.tsx` - hero section
+- `src/components/credibility-strip.tsx` - trust and value section
+- `src/components/projects-showcase.tsx` - projects section
+- `src/components/skills-section.tsx` - skills highlight section
+- `src/components/experience-section.tsx` - work history and skills
+- `src/components/contact-section.tsx` - final conversion section
+- `src/hooks/use-reveal.ts` - GSAP reveal animation hook
+
+## GitHub Pages deployment
+
+This project is already configured for static export.
+
+### Build for GitHub Pages
+
+If your repo name is `resv3`, run:
+
+```bash
+npm run build:github
+```
+
+This creates the static site in:
+
+`out/`
+
+### If your repo name is different
+
+On Windows PowerShell:
+
+```powershell
+$env:GITHUB_PAGES="true"
+$env:GITHUB_REPO_NAME="your-repo-name"
+npm run build
+```
+
+### Deploy steps
+
+1. Push this project to GitHub
+2. Run the GitHub Pages build
+3. Upload the `out` folder contents to your GitHub Pages branch, or use a GitHub Action to publish `out`
+4. In GitHub repo settings, enable GitHub Pages
+
+### Recommended GitHub Pages setup
+
+- Source: GitHub Actions or `gh-pages` branch
+- Publish folder: `out`
+
+## Notes
+
+- The site is designed to be content-first, so future edits should mostly happen in `src/data/portfolio.ts`
+- If you later want a CMS, case studies page, blog, dark/light mode, or custom domain setup, this structure is ready for that
